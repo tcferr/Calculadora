@@ -286,7 +286,7 @@
             Controls.Add(txtResultado);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
+            Text = "Calculadora";
             ResumeLayout(false);
             PerformLayout();
         }

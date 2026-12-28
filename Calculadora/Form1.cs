@@ -96,14 +96,26 @@ namespace Calculadora
 
         private void btnAdicao_Click(object sender, EventArgs e)
         {
+            if (txtResultado.Text == "")
+            {
+                MessageBox.Show("Não a nenhum número na tela");
+                return;
+            }           
+            
             OperacaoSelecionada = Operacao.Adicao;
             Valor = Convert.ToDouble(txtResultado.Text);
             txtResultado.Text = "";
             label1.Text = "+";
+            
         }
 
         private void btnSubtracao_Click(object sender, EventArgs e)
         {
+            if (txtResultado.Text == "")
+            {
+                MessageBox.Show("Não a nenhum número na tela");
+                return;
+            }
             OperacaoSelecionada = Operacao.Subtracao;
             Valor = Convert.ToDouble(txtResultado.Text);
             txtResultado.Text = "";
@@ -112,6 +124,11 @@ namespace Calculadora
 
         private void btnMultiplicacao_Click(object sender, EventArgs e)
         {
+            if (txtResultado.Text == "")
+            {
+                MessageBox.Show("Não a nenhum número na tela");
+                return;
+            }
             OperacaoSelecionada = Operacao.Multiplicacao;
             Valor = Convert.ToDouble(txtResultado.Text);
             txtResultado.Text = "";
@@ -120,6 +137,11 @@ namespace Calculadora
 
         private void btnDivisao_Click(object sender, EventArgs e)
         {
+            if (txtResultado.Text == "")
+            {
+                MessageBox.Show("Não a nenhum número na tela");
+                return;
+            }
             OperacaoSelecionada = Operacao.Divisão;
             Valor = Convert.ToDouble(txtResultado.Text);
             txtResultado.Text = "";
@@ -127,15 +149,24 @@ namespace Calculadora
         }
         private void btnInverte_Click(object sender, EventArgs e)
         {
+            if (txtResultado.Text == "")
+            {
+                MessageBox.Show("Não a nenhum número na tela");
+                return;
+            }
             if (txtResultado.Text != "")
             {
-                txtResultado.Text = Convert.ToString(
-                    Convert.ToDouble(txtResultado.Text) * -1
+                txtResultado.Text = Convert.ToString(Convert.ToDouble(txtResultado.Text) * -1
                 );
             }
         }
         private void btnPorcentagem_Click(object sender, EventArgs e)
         {
+            if (txtResultado.Text == "")
+            {
+                MessageBox.Show("Não a nenhum número na tela");
+                return;
+            }
             OperacaoSelecionada = Operacao.Porcentagem;
             Valor = Convert.ToDouble(txtResultado.Text);
             txtResultado.Text = "";
@@ -146,7 +177,7 @@ namespace Calculadora
         {
             switch (OperacaoSelecionada)
             {
-                case Operacao.Adicao:
+                case Operacao.Adicao:                    
                     Resultado = Valor + Convert.ToDouble(txtResultado.Text);
                     break;
                 case Operacao.Subtracao:
