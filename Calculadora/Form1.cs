@@ -1,11 +1,28 @@
+using System.Runtime.InteropServices;
+
+
 namespace Calculadora
 {
     public partial class Form1 : Form
     {
+        private double Resultado { get; set; }
+        private double Valor { get; set; }
+        private Operacao OperacaoSelecionada { get; set; }
+
+        enum Operacao
+        {
+            Adicao,
+            Subtracao,
+            Multiplicacao,
+            Divisão,
+            Porcentagem
+        }
+
         public Form1()
         {
             InitializeComponent();
         }
+
 
         private void btnZero_Click(object sender, EventArgs e)
         {
@@ -65,25 +82,97 @@ namespace Calculadora
             }
         }
 
-        private void btnAdicao_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void txtResultado_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (!char.IsDigit(e.KeyChar) && e.KeyChar != 8)
                 e.Handled = true;
         }
 
-        private void btnBackSpace_Click(object sender, EventArgs e)
-        {
-            
-        }
-
         private void btnLimpeza_Click(object sender, EventArgs e)
         {
             txtResultado.Clear();
+            label1.Text = "";
         }
+
+        private void btnAdicao_Click(object sender, EventArgs e)
+        {
+            OperacaoSelecionada = Operacao.Adicao;
+            Valor = Convert.ToDouble(txtResultado.Text);
+            txtResultado.Text = "";
+            label1.Text = "+";
+        }
+
+        private void btnSubtracao_Click(object sender, EventArgs e)
+        {
+            OperacaoSelecionada = Operacao.Subtracao;
+            Valor = Convert.ToDouble(txtResultado.Text);
+            txtResultado.Text = "";
+            label1.Text = "-";
+        }
+
+        private void btnMultiplicacao_Click(object sender, EventArgs e)
+        {
+            OperacaoSelecionada = Operacao.Multiplicacao;
+            Valor = Convert.ToDouble(txtResultado.Text);
+            txtResultado.Text = "";
+            label1.Text = "*";
+        }
+
+        private void btnDivisao_Click(object sender, EventArgs e)
+        {
+            OperacaoSelecionada = Operacao.Divisão;
+            Valor = Convert.ToDouble(txtResultado.Text);
+            txtResultado.Text = "";
+            label1.Text = "/";
+        }
+        private void btnInverte_Click(object sender, EventArgs e)
+        {
+            if (txtResultado.Text != "")
+            {
+                txtResultado.Text = Convert.ToString(
+                    Convert.ToDouble(txtResultado.Text) * -1
+                );
+            }
+        }
+        private void btnPorcentagem_Click(object sender, EventArgs e)
+        {
+            OperacaoSelecionada = Operacao.Porcentagem;
+            Valor = Convert.ToDouble(txtResultado.Text);
+            txtResultado.Text = "";
+            label1.Text = "%";
+        }
+
+        private void btnIgual_Click(object sender, EventArgs e)
+        {
+            switch (OperacaoSelecionada)
+            {
+                case Operacao.Adicao:
+                    Resultado = Valor + Convert.ToDouble(txtResultado.Text);
+                    break;
+                case Operacao.Subtracao:
+                    Resultado = Valor - Convert.ToDouble(txtResultado.Text);
+                    break;
+                case Operacao.Multiplicacao:
+                    Resultado = Valor * Convert.ToDouble(txtResultado.Text);
+                    break;
+                case Operacao.Divisão:
+                    if (Convert.ToDouble(txtResultado.Text) == 0)
+                    {
+                        MessageBox.Show("Divisão não é possível");
+                        txtResultado.Text = "";
+                        label1.Text = "";
+                        return;
+                    }
+                    Resultado = Valor / Convert.ToDouble(txtResultado.Text);
+                    break;
+                case Operacao.Porcentagem:
+                    Resultado = Valor * Convert.ToDouble(txtResultado.Text) / 100;
+                    break;
+            }
+            txtResultado.Text = Convert.ToString(Resultado);
+            label1.Text = "=";
+        }
+                
     }
+
 }

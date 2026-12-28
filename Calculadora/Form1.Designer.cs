@@ -47,7 +47,8 @@
             btnMultiplicacao = new Button();
             btnDivisao = new Button();
             btnLimpeza = new Button();
-            btnBackSpace = new Button();
+            btnPorcentagem = new Button();
+            btnInverte = new Button();
             SuspendLayout();
             // 
             // txtResultado
@@ -185,6 +186,7 @@
             btnIgual.TabIndex = 13;
             btnIgual.Text = "=";
             btnIgual.UseVisualStyleBackColor = true;
+            btnIgual.Click += btnIgual_Click;
             // 
             // btnAdicao
             // 
@@ -204,6 +206,7 @@
             btnSubtracao.TabIndex = 15;
             btnSubtracao.Text = "-";
             btnSubtracao.UseVisualStyleBackColor = true;
+            btnSubtracao.Click += btnSubtracao_Click;
             // 
             // btnMultiplicacao
             // 
@@ -213,6 +216,7 @@
             btnMultiplicacao.TabIndex = 16;
             btnMultiplicacao.Text = "*";
             btnMultiplicacao.UseVisualStyleBackColor = true;
+            btnMultiplicacao.Click += btnMultiplicacao_Click;
             // 
             // btnDivisao
             // 
@@ -222,10 +226,11 @@
             btnDivisao.TabIndex = 17;
             btnDivisao.Text = "/";
             btnDivisao.UseVisualStyleBackColor = true;
+            btnDivisao.Click += btnDivisao_Click;
             // 
             // btnLimpeza
             // 
-            btnLimpeza.Location = new Point(138, 41);
+            btnLimpeza.Location = new Point(201, 41);
             btnLimpeza.Name = "btnLimpeza";
             btnLimpeza.Size = new Size(57, 34);
             btnLimpeza.TabIndex = 18;
@@ -233,22 +238,33 @@
             btnLimpeza.UseVisualStyleBackColor = true;
             btnLimpeza.Click += btnLimpeza_Click;
             // 
-            // btnBackSpace
+            // btnPorcentagem
             // 
-            btnBackSpace.Location = new Point(201, 41);
-            btnBackSpace.Name = "btnBackSpace";
-            btnBackSpace.Size = new Size(57, 34);
-            btnBackSpace.TabIndex = 19;
-            btnBackSpace.Text = "<-";
-            btnBackSpace.UseVisualStyleBackColor = true;
-            btnBackSpace.Click += btnBackSpace_Click;
+            btnPorcentagem.Location = new Point(138, 81);
+            btnPorcentagem.Name = "btnPorcentagem";
+            btnPorcentagem.Size = new Size(57, 55);
+            btnPorcentagem.TabIndex = 19;
+            btnPorcentagem.Text = "%";
+            btnPorcentagem.UseVisualStyleBackColor = true;
+            btnPorcentagem.Click += btnPorcentagem_Click;
+            // 
+            // btnInverte
+            // 
+            btnInverte.Location = new Point(12, 325);
+            btnInverte.Name = "btnInverte";
+            btnInverte.Size = new Size(57, 55);
+            btnInverte.TabIndex = 20;
+            btnInverte.Text = "+/-";
+            btnInverte.UseVisualStyleBackColor = true;
+            btnInverte.Click += btnInverte_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(269, 383);
-            Controls.Add(btnBackSpace);
+            Controls.Add(btnInverte);
+            Controls.Add(btnPorcentagem);
             Controls.Add(btnLimpeza);
             Controls.Add(btnDivisao);
             Controls.Add(btnMultiplicacao);
@@ -296,6 +312,7 @@
         private Button btnMultiplicacao;
         private Button btnDivisao;
         private Button btnLimpeza;
-        private Button btnBackSpace;
+        private Button btnPorcentagem;
+        private Button btnInverte;
     }
 }
