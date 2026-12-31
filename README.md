@@ -27,8 +27,10 @@ Caso queira somente baixar para testar as funcionalidades, segue o link da calcu
 - Limpeza do visor
 - Arredondamento da raiz quadrada para 4 casas.
 - Operações continuas.
+- Não permite digitar letras
 
 ## LIMITAÇÕES DO PROJETO
 - Consegui implementar operações continuas, mas, não consegui implementar a precedência matemática sobre essa operação continua.
 - Funciona parcialmente a digitação pelo teclado, aceitando a virgula e digitar os números, mas não aceita digitar os operadores.
 - Não contém o histórico dos calculos.
+- Permite utilizar o copiar e colar para colocar letras.
