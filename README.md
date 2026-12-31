@@ -14,7 +14,7 @@ Após abrir é só aguardar carregar, pode pressionar o botão F5 ou clicar no b
 
 ### Por um link
 Caso queira somente baixar para testar as funcionalidades, segue o link da calculadora já compilada.
-(https://drive.google.com/file/d/1p5mDc8iwv2A5Tc1jfhRYQerSlL8ALOba/view?usp=sharing)) 
+(https://drive.google.com/file/d/1p5mDc8iwv2A5Tc1jfhRYQerSlL8ALOba/view?usp=sharing)
 
 ## FUNCIONALIDADES INTEGRADAS
 - Operações básicas como: Adição, Subtração, Multiplicação e Divisão.
