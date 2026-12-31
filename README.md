@@ -2,8 +2,7 @@
 
 ## TECNOLOGIAS UTILIZADAS
 
-C#, Windows Forms, .NET 10, Visual Studio.
-
+C#, Windows Forms, .NET 10.
 ## COMO EXECUTAR O PROJETO
 
 ### Pelo GitHub
