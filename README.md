@@ -10,7 +10,7 @@ Baixe o projeto pelo Github ou clone o repositorio.
 Caso tenha baixado o arquivo ZIP, extraia os arquivo.
 Abra o arquivo .sln pelo Visual Studio 
 Após abrir é só aguardar carregar, pode pressionar o botão F5 ou clicar no botão iniciar do Visual Studio que abrirá a calculadora.
--Obs.: Necessário ter o .NET 10 pois foi a versão utilizada no projeto
+- Obs.: Necessário ter o .NET 10 pois foi a versão utilizada no projeto
 
 ### Por um link
 Caso queira somente baixar para testar as funcionalidades, segue o link da calculadora já compilada.
